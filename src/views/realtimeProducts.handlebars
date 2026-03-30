@@ -1,0 +1,52 @@
+<h1>Productos en tiempo real</h1>
+
+<form id="productForm">
+  <input type="text" id="title" placeholder="Nombre del producto" required>
+  <input type="number" id="price" placeholder="Precio" required>
+  <button type="submit">Agregar producto</button>
+</form>
+
+<hr>
+
+<ul id="productList">
+  {{#each products}}
+    <li>
+      {{this.title}} - ${{this.price}}
+    </li>
+  {{/each}}
+</ul>
+
+<a href="/">Ir a home</a>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+
+  const form = document.getElementById("productForm");
+  const titleInput = document.getElementById("title");
+  const priceInput = document.getElementById("price");
+  const productList = document.getElementById("productList");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const newProduct = {
+      title: titleInput.value,
+      price: priceInput.value
+    };
+
+    socket.emit("newProduct", newProduct);
+
+    form.reset();
+  });
+
+  socket.on("updateProducts", (products) => {
+    productList.innerHTML = "";
+
+    products.forEach((product) => {
+      const li = document.createElement("li");
+      li.textContent = `${product.title} - $${product.price}`;
+      productList.appendChild(li);
+    });
+  });
+</script>

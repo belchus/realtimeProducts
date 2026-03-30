@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "title": "Yerba",
+    "price": 2500
+  },
+  {
+    "id": 2,
+    "title": "Azúcar",
+    "price": 1800
+  },
+  {
+    "id": 3,
+    "title": "lo",
+    "price": 0
+  }
+]
